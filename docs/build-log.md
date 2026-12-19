@@ -46,3 +46,34 @@
 - **Git Commit & Push:** Pending initial commit & push by Antigravity during Block A setup
 - **Open Issues / Blockers:** None (ready for Block A setup + `CP-01`).
 - **Next Checkpoint ID:** `CP-01`
+
+---
+
+## [2026-12-19] — CP-01: Repo Bootstrap, Settings, Structured Logging & Core LLM Wrapper
+- **Status:** VERIFIED
+- **Summary of What Was Built:**
+  - Bootstrapped the Python 3.12+ `uv` project (`pyproject.toml`, `uv.lock`) with `pydantic`, `pydantic-settings`, `litellm`, `tenacity`, `ruff`, and `pytest`.
+  - Implemented typed environment settings (`src/core/config.py`) with safe-by-default locks (`LLM_MODE=mock`, `PUBLISH_MODE=mock`, `MAX_DAILY_BUDGET_USD=50.0`, `MAX_RUN_COST_USD=2.0`).
+  - Built structured JSONL run telemetry (`src/core/logging.py`), per-run artifact storage (`src/core/storage.py`), and the unified `LLMClient` gateway (`src/core/llm.py`) with deterministic mock structured outputs, `tenacity` retries on transient errors, and hard run cost-cap enforcement.
+  - Added unit test suite (`tests/test_core.py`) covering defaults, JSONL logging, storage round-trip, mock completions, transient retry recovery, and `BudgetExceededError`.
+- **Files Changed:**
+  - `pyproject.toml` (created)
+  - `uv.lock` (created)
+  - `src/__init__.py` (created)
+  - `src/core/__init__.py` (created)
+  - `src/core/config.py` (created)
+  - `src/core/logging.py` (created)
+  - `src/core/storage.py` (created)
+  - `src/core/llm.py` (created)
+  - `tests/test_core.py` (created)
+  - `docs/plan.md` (updated — marked `CP-01` `[x]`)
+  - `docs/build-log.md` (updated)
+  - `docs/learnings.md` (updated)
+- **Verification Commands & Results:**
+  - `uv sync` -> PASS
+  - `uv run ruff check .` -> PASS (`All checks passed!`)
+  - `uv run ruff format --check .` -> PASS (`15 files already formatted`)
+  - `uv run pytest -q` -> PASS (`6 passed`)
+- **Git Commit & Push:** `feat(CP-01): bootstrap uv project, settings, JSONL logger, and core LLM wrapper` pushed to `origin/main`
+- **Open Issues / Blockers:** None
+- **Next Checkpoint ID:** `CP-02`

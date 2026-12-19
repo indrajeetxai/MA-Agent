@@ -192,7 +192,7 @@
 
 ## 4. Ordered Checkpoint Roadmap
 
-### [ ] CP-01: Repo Bootstrap, Settings, Structured Logging & Core LLM Wrapper
+### [x] CP-01: Repo Bootstrap, Settings, Structured Logging & Core LLM Wrapper
 * **Dependencies:** None (requires starter scaffold committed).
 * **API Keys Needed:** None (`LLM_MODE=mock`).
 * **Goal / Scope:** Initialize the Python 3.12+ `uv` project, typed settings (`pydantic-settings`), JSONL run logger, run storage helper, and `litellm` wrapper with `tenacity` retries, token/cost tracking, and deterministic `LLM_MODE=mock` support.
