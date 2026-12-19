@@ -39,3 +39,16 @@
   - `litellm` has a noticeable cold-import cost (~10s on first pytest run), which is acceptable for a provider-agnostic gateway but worth keeping in mind for fast unit test feedback.
   - Using `Settings(_env_file=None)` in unit tests isolates default-value assertions from whatever overrides exist in a developer's local `.env`.
 - **Reusable Takeaway:** Build the safety, retry, and logging harness once in `src/core/` before writing your first agent so no sub-agent ever calls an LLM SDK directly.
+
+---
+
+## [2026-12-19] — CP-02: Plain-Text Brain OS, Fixtures & Shared Pydantic Contracts
+- **Core Agentic Concept Learned:** Treating domain memory as versioned Markdown (`brain/`, `skills/`) and inter-agent handoffs as strict Pydantic v2 contracts (`extra="forbid"`) gives you readable context engineering paired with hard schema-level guardrails.
+- **Key Design Decisions:**
+  - Encoded non-negotiable platform and spend locks (`status="PAUSED"`, UAC `MULTI_CHANNEL`/`APP_CAMPAIGN`/non-shared budget, 30/90-char limits, exact pixel dimensions, `$50/day` cap) directly in Pydantic validators instead of relying on prompt wording alone.
+  - Added a `CriticReview` model validator guaranteeing `PASS` cannot coexist with deterministic errors or failing taste checks, and `FAIL` must always carry actionable `revision_instructions`.
+  - Seeded `mock_campaigns.csv` with realistic historical daily budgets (`$110`–`$270/day`) so healthy iOS campaigns stay above the 40 installs/day SKAN privacy threshold while `uac_ios_us_inst_01` cleanly triggers the low-volume anomaly.
+- **Tradeoffs & Gotchas:**
+  - Because `WriterInput` references `CriticReview` and `CriticInput` references `CampaignCopyPack`, using `TYPE_CHECKING` in `src/schemas/critic.py` plus explicit `model_rebuild()` calls in `src/schemas/__init__.py` prevents circular imports cleanly.
+  - Keeping `MAX_DAILY_BUDGET_USD=50.0` strictly on outbound Publisher payloads (not historical reporting fixtures) avoids conflating staging safety ceilings with real-scale campaign analytics.
+- **Reusable Takeaway:** Encode every invariant you would hate to catch in production—character limits, immutable API flags, status locks, and verdict consistency—directly into your typed contract layer before writing a single agent prompt.

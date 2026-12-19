@@ -77,3 +77,31 @@
 - **Git Commit & Push:** `feat(CP-01): bootstrap uv project, settings, JSONL logger, and core LLM wrapper` pushed to `origin/main`
 - **Open Issues / Blockers:** None
 - **Next Checkpoint ID:** `CP-02`
+
+---
+
+## [2026-12-19] — CP-02: Plain-Text Brain OS, Fixtures & Shared Pydantic Contracts
+- **Status:** VERIFIED
+- **Summary of What Was Built:**
+  - Created the plain-text domain operating system for seed app `FocusPulse` (`brain/app.md`, `brain/icp.md`, `brain/taste.md`, `brain/policy_rules.md`, `brain/visual_style.md`, `brain/learnings.md`), sample brief (`briefs/weekly_ua_sprint.md`), and 6 domain playbooks under `skills/`.
+  - Added committed synthetic fixtures in `data/fixtures/`: `competitor_ads.json` (8 competitor ads with 5 running `>= 30` days), `app_reviews.json` (10 iOS/Android reviews), and `mock_campaigns.csv` (120 rows across 30 days, Meta + Google UAC, iOS + Android, with 3 exact seeded anomalies).
+  - Implemented all 8 strict Pydantic v2 contract modules under `src/schemas/` (`extra="forbid"`, `str_strip_whitespace=True`) enforcing UAC 30/90-char limits, duplicate rejection, naming regexes, `CriticReview` PASS/FAIL consistency, exact media pixel dimensions, `status="PAUSED"`, UAC immutable fields, `$50/day` budget ceiling, and human approval token presence.
+  - Added unit tests in `tests/test_schemas.py` verifying round-trip serialization, negative `ValidationError` cases, Brain OS completeness, fixture integrity, and mathematical verification of all 3 seeded anomalies.
+- **Files Changed:**
+  - `brain/app.md`, `brain/icp.md`, `brain/taste.md`, `brain/policy_rules.md`, `brain/visual_style.md`, `brain/learnings.md` (created)
+  - `briefs/weekly_ua_sprint.md` (created)
+  - `skills/competitor_teardown.md`, `skills/ua_diagnostics.md`, `skills/uac_asset_copy.md`, `skills/meta_ugc_scripts.md`, `skills/mobile_creative_specs.md`, `skills/campaign_naming_and_guardrails.md` (created)
+  - `data/fixtures/competitor_ads.json`, `data/fixtures/app_reviews.json`, `data/fixtures/mock_campaigns.csv` (created)
+  - `src/schemas/__init__.py`, `src/schemas/common.py`, `src/schemas/research.py`, `src/schemas/analytics.py`, `src/schemas/creative.py`, `src/schemas/critic.py`, `src/schemas/media.py`, `src/schemas/publisher.py` (created)
+  - `tests/test_schemas.py` (created)
+  - `docs/plan.md` (updated — marked `CP-02` `[x]`)
+  - `docs/build-log.md` (updated)
+  - `docs/learnings.md` (updated)
+- **Verification Commands & Results:**
+  - `uv run --no-sync ruff check .` -> PASS (`All checks passed!`)
+  - `uv run --no-sync ruff format --check .` -> PASS (`37 files already formatted`)
+  - `uv run --no-sync pytest tests/test_schemas.py -q` -> PASS (`8 passed`)
+  - `uv run --no-sync pytest -q` -> PASS (`14 passed`)
+- **Git Commit & Push:** `feat(CP-02): add plain-text brain OS, synthetic fixtures, and shared Pydantic contracts` pushed to `origin/main`
+- **Open Issues / Blockers:** None
+- **Next Checkpoint ID:** `CP-03`

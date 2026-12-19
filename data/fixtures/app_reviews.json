@@ -1,0 +1,92 @@
+[
+  {
+    "source_id": "REV-001",
+    "app": "Opal",
+    "store": "ios",
+    "rating": 2,
+    "title": "Way too many setup screens",
+    "body": "I just wanted to block Reels for 45 minutes before studying. Spent 10 minutes building rules and schedules before I could even start.",
+    "date": "2026-12-02"
+  },
+  {
+    "source_id": "REV-002",
+    "app": "Forest",
+    "store": "android",
+    "rating": 2,
+    "title": "Rigid timer killed my flow",
+    "body": "The alarm cut me off right when I finally got into writing. Wish I could switch between 25m and 50m without breaking my whole session.",
+    "date": "2026-12-04"
+  },
+  {
+    "source_id": "REV-003",
+    "app": "Freedom",
+    "store": "ios",
+    "rating": 3,
+    "title": "Lost my streak and uninstalled",
+    "body": "Missed one Saturday because I was traveling and lost a 19-day streak. Weekly totals would feel way more motivating than guilt.",
+    "date": "2026-12-05"
+  },
+  {
+    "source_id": "REV-004",
+    "app": "OneSec",
+    "store": "ios",
+    "rating": 4,
+    "title": "The 3-second pause actually works",
+    "body": "I did not realize I opened X and Instagram on pure autopilot during work. That tiny pause stopped 80% of my mindless checks.",
+    "date": "2026-12-06"
+  },
+  {
+    "source_id": "REV-005",
+    "app": "Opal",
+    "store": "ios",
+    "rating": 1,
+    "title": "Hard paywall before testing once",
+    "body": "Hit a $99 annual paywall before I even got to run one focus block. At least let me try a real session transparently first.",
+    "date": "2026-12-07"
+  },
+  {
+    "source_id": "REV-006",
+    "app": "Freedom",
+    "store": "android",
+    "rating": 2,
+    "title": "Drained my battery in background",
+    "body": "Accessibility blocker stayed running heavily even after sessions ended and shaved 15% off my battery by noon.",
+    "date": "2026-12-09"
+  },
+  {
+    "source_id": "REV-007",
+    "app": "Forest",
+    "store": "ios",
+    "rating": 3,
+    "title": "Built-in timer wasn't enough",
+    "body": "I needed something that actually dims social apps while the Pomodoro counts down. A plain clock never stops me from thumbing over.",
+    "date": "2026-12-10"
+  },
+  {
+    "source_id": "REV-008",
+    "app": "OneSec",
+    "store": "android",
+    "rating": 2,
+    "title": "Felt locked out during an urgent text",
+    "body": "Strict mode wouldn't let me grab a verification code quickly. Needs a safe override with brief friction instead of a brick wall.",
+    "date": "2026-12-12"
+  },
+  {
+    "source_id": "REV-009",
+    "app": "Opal",
+    "store": "ios",
+    "rating": 5,
+    "title": "Saved my thesis writing week",
+    "body": "Once I set up two daily 50-minute deep-work sprints my afternoon slump vanished and I finished three chapters ahead of schedule.",
+    "date": "2026-12-14"
+  },
+  {
+    "source_id": "REV-010",
+    "app": "Forest",
+    "store": "android",
+    "rating": 4,
+    "title": "Clean UI beats cluttered dashboards",
+    "body": "I love opening the app and seeing just a big countdown ring and one start button. No charts or social feeds begging for attention.",
+    "date": "2026-12-16"
+  }
+]

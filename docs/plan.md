@@ -210,7 +210,7 @@
   * `uv run ruff check .` and `uv run ruff format --check .` pass with zero errors.
   * `uv run pytest tests/test_core.py -q` passes: verifies config defaults (`PUBLISH_MODE=mock`, `LLM_MODE=mock`, `MAX_DAILY_BUDGET_USD=50.0`), mock structured JSON completion, retry behavior on simulated transient error, cost-cap enforcement, and JSONL log emission under `logs/`.
 
-### [ ] CP-02: Plain-Text Brain OS, Fixtures & Shared Pydantic Contracts
+### [x] CP-02: Plain-Text Brain OS, Fixtures & Shared Pydantic Contracts
 * **Dependencies:** `CP-01`
 * **API Keys Needed:** None.
 * **Goal / Scope:** Create the `brain/` plain-text memory files for the seed mobile app (`FocusPulse` `[ASSUMED]`), domain `skills/` playbooks, sample brief, committed synthetic fixtures (competitor ads, App Store reviews, 30-day Meta + UAC campaign CSV with 3 seeded anomalies), and all shared Pydantic v2 schemas in `src/schemas/`.

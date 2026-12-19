@@ -1,0 +1,90 @@
+[
+  {
+    "source_id": "AD-001",
+    "competitor": "Opal",
+    "platform": "meta",
+    "format": "ugc_video_9x16",
+    "days_active": 64,
+    "hook_text": "My screen time dropped from 6 hours to 90 minutes after I added one tap before work.",
+    "body_copy": "I stopped deleting social apps every Monday. One tap shields them during my 9–11am block and hands them back at lunch.",
+    "visual_description": "Close-up thumb hovering over Instagram icon, dimmed shield overlay appears, timer starts at 50:00.",
+    "cta": "Start Free Trial"
+  },
+  {
+    "source_id": "AD-002",
+    "competitor": "OneSec",
+    "platform": "meta",
+    "format": "ugc_video_9x16",
+    "days_active": 52,
+    "hook_text": "Watch what happens when my brain opens TikTok on autopilot during a meeting.",
+    "body_copy": "A 3-second breathing pause asks if I really meant to open it. Four out of five times I close the phone and finish the task.",
+    "visual_description": "POV desk shot showing phone unlock, brief soft-mint breathing circle overlay, user laughs and locks phone.",
+    "cta": "Try It Free"
+  },
+  {
+    "source_id": "AD-003",
+    "competitor": "Forest",
+    "platform": "uac",
+    "format": "static_1x1",
+    "days_active": 41,
+    "hook_text": "25 minutes. Zero pings.",
+    "body_copy": "Simple focus sessions that keep you off your phone until your next break.",
+    "visual_description": "Minimal dark-mode card with bold 25:00 countdown ring and clean Download badge.",
+    "cta": "Install Now"
+  },
+  {
+    "source_id": "AD-004",
+    "competitor": "Freedom",
+    "platform": "meta",
+    "format": "motion_graphic",
+    "days_active": 38,
+    "hook_text": "A phone timer cannot stop you from switching tabs. A shield can.",
+    "body_copy": "Built-in timers buzz after you already wasted 20 minutes. Block distracting apps before the session begins.",
+    "visual_description": "Split screen comparing standard clock timer (user scrolls anyway) vs app shield blocking distractions.",
+    "cta": "Block Distractions Free"
+  },
+  {
+    "source_id": "AD-005",
+    "competitor": "Opal",
+    "platform": "meta",
+    "format": "ugc_video_9x16",
+    "days_active": 33,
+    "hook_text": "I quit three focus apps because setup took longer than my study block.",
+    "body_copy": "Pick a preset timer, tap once, done. No color-coded calendar rules required.",
+    "visual_description": "Creator stopwatch counts 14 screens of competitor onboarding vs 1 tap in focus app.",
+    "cta": "Start in One Tap"
+  },
+  {
+    "source_id": "AD-006",
+    "competitor": "Forest",
+    "platform": "meta",
+    "format": "carousel",
+    "days_active": 19,
+    "hook_text": "Missed one day? Your focus streak shouldn't reset to zero.",
+    "body_copy": "Track weekly deep-work hours instead of fragile daily chains that make you quit.",
+    "visual_description": "Clean card contrasting 'Day 1 again' red badge with '6.5 / 8 hrs this week' mint progress bar.",
+    "cta": "Learn More"
+  },
+  {
+    "source_id": "AD-007",
+    "competitor": "Freedom",
+    "platform": "uac",
+    "format": "static_1x1",
+    "days_active": 11,
+    "hook_text": "Reclaim 2 quiet hours daily.",
+    "body_copy": "Schedule recurring deep-work sessions across phone and laptop without nagging alerts.",
+    "visual_description": "Clean laptop-and-phone desk layout with Indigo focus badge.",
+    "cta": "Get the App"
+  },
+  {
+    "source_id": "AD-008",
+    "competitor": "OneSec",
+    "platform": "meta",
+    "format": "ugc_video_9x16",
+    "days_active": 9,
+    "hook_text": "Don't trust willpower at 4pm when you're tired.",
+    "body_copy": "Add gentle friction in front of the apps you open without thinking.",
+    "visual_description": "Tired engineer at desk rubbing eyes, reaches for phone, hits 3-second pause prompt, returns to notebook.",
+    "cta": "Try 7 Days Free"
+  }
+]
