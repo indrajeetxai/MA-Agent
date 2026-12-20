@@ -52,3 +52,16 @@
   - Because `WriterInput` references `CriticReview` and `CriticInput` references `CampaignCopyPack`, using `TYPE_CHECKING` in `src/schemas/critic.py` plus explicit `model_rebuild()` calls in `src/schemas/__init__.py` prevents circular imports cleanly.
   - Keeping `MAX_DAILY_BUDGET_USD=50.0` strictly on outbound Publisher payloads (not historical reporting fixtures) avoids conflating staging safety ceilings with real-scale campaign analytics.
 - **Reusable Takeaway:** Encode every invariant you would hate to catch in production—character limits, immutable API flags, status locks, and verdict consistency—directly into your typed contract layer before writing a single agent prompt.
+
+---
+
+## [2026-12-20] — CP-03: Sub-Agent #1 — Research Agent (Standalone CLI + Eval)
+- **Core Agentic Concept Learned:** Schema validity does not prevent hallucinated citations—pairing Pydantic contracts with a deterministic post-LLM grounding gate ensures every cited `source_id` actually exists in the input evidence before any downstream agent consumes it.
+- **Key Design Decisions:**
+  - Enforced `validate_research_grounding()` strictly *before* writing `research_pack.json` or `research_brief.md` so ungrounded outputs fail fast with `GroundingError` and leave `outputs/runs/<run_id>/` clean.
+  - Made mock synthesis data-driven (`build_mock_research_pack` reads the loaded JSON/CSV fixtures and sorts ads by `days_active` descending) and routed it through `LLMClient.complete_structured()` so offline evals verify the real parsing and telemetry pipeline.
+  - Kept `run_research_agent()` composable with injectable dependencies (`settings`, `llm_client`, `logger`, `storage`) and `src/agents/research/run.py` as a thin CLI wrapper for effortless reuse in CrewAI (`CP-07`) and LangGraph (`CP-10`).
+- **Tradeoffs & Gotchas:**
+  - Adding `python_files = ["test_*.py", "*_test.py", "*_eval.py"]` to `pyproject.toml` makes `uv run pytest -q` execute evals automatically alongside unit tests, avoiding silently skipped graders.
+  - When testing `litellm` offline inside a sandbox, `litellm` logs a harmless DNS warning while fetching its remote cost map; mock mode completes cleanly without network access.
+- **Reusable Takeaway:** Always separate **schema checks** (shape/types) from **grounding checks** (does every cited ID exist in the retrieved input?), and fail before persisting artifacts.

@@ -105,3 +105,33 @@
 - **Git Commit & Push:** `feat(CP-02): add plain-text brain OS, synthetic fixtures, and shared Pydantic contracts` pushed to `origin/main`
 - **Open Issues / Blockers:** None
 - **Next Checkpoint ID:** `CP-03`
+
+---
+
+## [2026-12-20] — CP-03: Sub-Agent #1 — Research Agent (Standalone CLI + Eval)
+- **Status:** VERIFIED
+- **Summary of What Was Built:**
+  - Enabled `*_eval.py` pytest discovery in `pyproject.toml` so `uv run pytest -q` executes both unit tests and eval harnesses.
+  - Built standalone, framework-agnostic `01_research_agent` under `src/agents/research/` reading `prompts/01_research_agent.md`, `brain/app.md`, `brain/icp.md`, `skills/competitor_teardown.md`, optional sprint briefs, and JSON/CSV ad & review fixtures to emit validated `research_pack.json` and `research_brief.md` under `outputs/runs/<run_id>/`.
+  - Added deterministic post-LLM grounding gate (`validate_research_grounding`) raising `GroundingError` before artifact persistence if any `source_id`, `target_pain`, or angle ranking is invalid/hallucinated.
+  - Added deterministic `evals/research_eval.py` grader verifying 100% `source_id` grounding, referential integrity, ranking order, angle bounds, and longevity bias, plus unit/integration tests in `tests/test_research_agent.py`.
+- **Files Changed:**
+  - `pyproject.toml` (updated — added `python_files` pattern for `*_eval.py`)
+  - `src/agents/__init__.py` (created)
+  - `src/agents/research/__init__.py` (created)
+  - `src/agents/research/agent.py` (created)
+  - `src/agents/research/run.py` (created)
+  - `evals/research_eval.py` (created)
+  - `tests/test_research_agent.py` (created)
+  - `docs/plan.md` (updated — marked `CP-03` `[x]`)
+  - `docs/build-log.md` (updated)
+  - `docs/learnings.md` (updated)
+- **Verification Commands & Results:**
+  - `uv run --no-sync python -m src.agents.research.run --brief briefs/weekly_ua_sprint.md` -> PASS (`research_20261220_050156_50191de3`, 4 ranked angles)
+  - `uv run --no-sync ruff check .` -> PASS (`All checks passed!`)
+  - `uv run --no-sync ruff format --check .` -> PASS (`43 files already formatted`)
+  - `uv run --no-sync pytest tests/test_research_agent.py evals/research_eval.py -q` -> PASS (`6 passed`)
+  - `uv run --no-sync pytest -q` -> PASS (`20 passed`)
+- **Git Commit & Push:** `feat(CP-03): implement standalone Research Agent CLI, grounding gate, and evals` pushed to `origin/main`
+- **Open Issues / Blockers:** None
+- **Next Checkpoint ID:** `CP-04`

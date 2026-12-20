@@ -225,7 +225,7 @@
   * `uv run pytest tests/test_schemas.py -q` validates round-trip serialization for all 6 agent schema modules and enforces negative tests (e.g., UAC headline >30 chars raises `ValidationError`, Publisher `status="ENABLED"` raises `ValidationError`).
   * Fixtures load cleanly and `mock_campaigns.csv` contains both Meta and Google UAC rows across iOS and Android with 3 verifiable anomalies.
 
-### [ ] CP-03: Sub-Agent #1 — Research Agent (Standalone CLI + Eval)
+### [x] CP-03: Sub-Agent #1 — Research Agent (Standalone CLI + Eval)
 * **Dependencies:** `CP-02`
 * **API Keys Needed:** None in `LLM_MODE=mock` (optional LLM key only if running live smoke test).
 * **Goal / Scope:** Build standalone `01_research_agent` reading `prompts/01_research_agent.md`, `brain/`, `skills/competitor_teardown.md`, and `data/fixtures/` to output a validated `ResearchPack` JSON and Markdown brief into `outputs/runs/<run_id>/`.
