@@ -135,3 +135,34 @@
 - **Git Commit & Push:** `feat(CP-03): implement standalone Research Agent CLI, grounding gate, and evals` pushed to `origin/main`
 - **Open Issues / Blockers:** None
 - **Next Checkpoint ID:** `CP-04`
+
+---
+
+## [2026-12-20] — CP-04: Sub-Agent #2 — Analyst Agent (Deterministic Metrics + LLM + Memory Write-Back)
+- **Status:** VERIFIED
+- **Summary of What Was Built:**
+  - Added `pandas` dependency (`uv add pandas`, `pandas==3.1.2`) and authored `prompts/02_analyst_agent.md` enforcing zero arithmetic recalculation and platform-accurate anomaly recommendations.
+  - Built deterministic `src/agents/analyst/metrics_engine.py` computing campaign KPIs (`CPI`, `CPA`, `D7 ROAS`, `3s Hook Rate`, `CTR`, 7-day rolling installs, baseline vs. recent 7d hook-rate delta, max 24h budget step) and detecting all 3 mandatory UA anomalies (`ios_skan_low_volume`, `creative_hook_fatigue`, `budget_shock_24h`).
+  - Built standalone `src/agents/analyst/agent.py` + thin CLI `src/agents/analyst/run.py` with a post-LLM `validate_no_arithmetic_drift()` gate (`ArithmeticDriftError` raised before writing artifacts or mutating memory) and `append_learnings_idempotently()` deduplicating by both `LEARN-XXX` ID and normalized rule text (with `--dry-run-memory` support).
+  - Added deterministic eval harness `evals/analyst_eval.py` and unit/integration tests `tests/test_analyst_agent.py`.
+- **Files Changed:**
+  - `pyproject.toml`, `uv.lock` (updated — added `pandas`)
+  - `prompts/02_analyst_agent.md` (created)
+  - `src/agents/analyst/__init__.py` (created)
+  - `src/agents/analyst/metrics_engine.py` (created)
+  - `src/agents/analyst/agent.py` (created)
+  - `src/agents/analyst/run.py` (created)
+  - `evals/analyst_eval.py` (created)
+  - `tests/test_analyst_agent.py` (created)
+  - `docs/plan.md` (updated — marked `CP-04` `[x]`)
+  - `docs/build-log.md` (updated)
+  - `docs/learnings.md` (updated)
+- **Verification Commands & Results:**
+  - `uv run --no-sync python -m src.agents.analyst.run --csv data/fixtures/mock_campaigns.csv --dry-run-memory` -> PASS (`analyst_20261220_050520_ddcb1129`, 4 campaigns, 3 anomalies)
+  - `uv run --no-sync ruff check .` -> PASS (`All checks passed!`)
+  - `uv run --no-sync ruff format --check .` -> PASS (`50 files already formatted`)
+  - `uv run --no-sync pytest tests/test_analyst_agent.py evals/analyst_eval.py -q` -> PASS (`7 passed`)
+  - `uv run --no-sync pytest -q` -> PASS (`27 passed`)
+- **Git Commit & Push:** `feat(CP-04): implement standalone Analyst Agent, pandas metrics engine, and idempotent learnings write-back` pushed to `origin/main`
+- **Open Issues / Blockers:** None
+- **Next Checkpoint ID:** `CP-05`

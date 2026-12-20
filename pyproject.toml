@@ -6,6 +6,7 @@ readme = "START_HERE.md"
 requires-python = ">=3.12"
 dependencies = [
     "litellm>=1.60.0",
+    "pandas>=3.1.2",
     "pydantic>=2.10.0",
     "pydantic-settings>=2.7.0",
     "tenacity>=9.0.0",

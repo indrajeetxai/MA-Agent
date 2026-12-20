@@ -240,7 +240,7 @@
   * `uv run python -m src.agents.research.run --brief briefs/weekly_ua_sprint.md` exits 0 in `LLM_MODE=mock` and writes `research_pack.json` + `research_brief.md` under `outputs/runs/<run_id>/`.
   * `uv run pytest tests/test_research_agent.py evals/research_eval.py -q` passes: confirms 100% `source_id` grounding against input fixtures and zero hallucinated IDs.
 
-### [ ] CP-04: Sub-Agent #2 — Analyst Agent (Deterministic Metrics + LLM + Memory Write-Back)
+### [x] CP-04: Sub-Agent #2 — Analyst Agent (Deterministic Metrics + LLM + Memory Write-Back)
 * **Dependencies:** `CP-03`
 * **API Keys Needed:** None in `LLM_MODE=mock`.
 * **Goal / Scope:** Build `metrics_engine.py` (pure deterministic `pandas` computation of CPI, CPA, D7 ROAS, hook-rate delta, 24h budget shock, SKAN install threshold) paired with `02_analyst_agent` LLM diagnostics and safe, idempotent append to `brain/learnings.md`.

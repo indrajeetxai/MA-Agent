@@ -65,3 +65,16 @@
   - Adding `python_files = ["test_*.py", "*_test.py", "*_eval.py"]` to `pyproject.toml` makes `uv run pytest -q` execute evals automatically alongside unit tests, avoiding silently skipped graders.
   - When testing `litellm` offline inside a sandbox, `litellm` logs a harmless DNS warning while fetching its remote cost map; mock mode completes cleanly without network access.
 - **Reusable Takeaway:** Always separate **schema checks** (shape/types) from **grounding checks** (does every cited ID exist in the retrieved input?), and fail before persisting artifacts.
+
+---
+
+## [2026-12-20] — CP-04: Sub-Agent #2 — Analyst Agent (Deterministic Metrics + LLM + Memory Write-Back)
+- **Core Agentic Concept Learned:** Never let an LLM perform paid-media arithmetic; compute KPIs and threshold anomalies deterministically in `pandas`, pass them as read-only evidence, and verify zero numeric drift before persisting artifacts or mutating long-term memory.
+- **Key Design Decisions:**
+  - Isolated pure-Python KPI and anomaly computation inside `metrics_engine.py` so evals and downstream agents share a single source of truth with zero LLM dependency.
+  - Enforced `validate_no_arithmetic_drift()` strictly *before* writing `analytics_report.json`/`analytics_report.md` or appending to `brain/learnings.md` so any hallucinated delta fails fast with `ArithmeticDriftError`.
+  - Deduplicated `append_learnings_idempotently()` by both `LEARN-XXX` ID and normalized rule text, with `--dry-run-memory` enabled for safe previews and CI runs.
+- **Tradeoffs & Gotchas:**
+  - Splitting the recent 7-day window against the prior baseline works cleanly on 30-day exports; for shorter `< 8` day exports, `baseline_df` falls back to the full window to prevent empty-division edge cases.
+  - When updating `brain/learnings.md` automatically, mapping recurring anomaly classes to deterministic rules ensures repeated weekly runs compound cleanly without spamming duplicate bullets.
+- **Reusable Takeaway:** Deterministic code owns math and memory hygiene; the LLM owns diagnosis, prioritization, and human-readable prose.
